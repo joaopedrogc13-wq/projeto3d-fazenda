@@ -300,6 +300,38 @@ dialog.orc > .orc-sub { padding: 8px 18px 14px; margin: 0; }
   .orc td input { width: 7em; font-size: 16px; }
   .orc-bar input { font-size: 16px; }
   .orc td.wb { min-width: 180px; }
+  /* orçamento no celular: a janela inteira rola e cada item vira um cartão */
+  dialog.orc[open] { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .orc-head { position: sticky; top: 0; z-index: 3; background: var(--panel); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .orc-head .orc-sub { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .orc-scroll { overflow: visible; flex: none; min-height: 0; }
+  .orc table, .orc tbody, .orc tfoot { display: block; width: 100%; }
+  .orc thead { display: none; }
+  .orc tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .orc tbody tr > td { display: block; border: 0; padding: 0; min-width: 0; max-width: none; text-align: left; white-space: normal; }
+  .orc tbody tr.grp { display: block; padding: 18px 0 6px; border-top: 0; border-bottom: 2px solid var(--fg); }
+  .orc tbody tr.grp > td { font-size: 14px; }
+  .orc tbody tr:not(.grp) > td:nth-child(1) { grid-column: 1; font-size: 12px; padding-top: 1px; }
+  .orc tbody tr:not(.grp) > td:nth-child(2) { grid-column: 2; font-weight: 600; }
+  .orc tbody tr:not(.grp) > td:nth-child(n+3) { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; }
+  .orc tbody tr:not(.grp) > td:nth-child(n+3)::before { color: var(--muted); font-size: 12px; font-weight: 400; font-style: normal; flex: none; }
+  .orc tbody tr:not(.grp) > td:nth-child(3)::before { content: "Quantidade"; }
+  .orc tbody tr:not(.grp) > td:nth-child(4)::before { content: "Unidade"; }
+  .orc tbody tr:not(.grp) > td:nth-child(5)::before { content: "Preço unit. (R$)"; }
+  .orc tbody tr:not(.grp) > td:nth-child(6)::before { content: "Total (R$)"; }
+  .orc tbody tr:not(.grp) > td:nth-child(6) { font-weight: 600; font-size: 15px; }
+  .orc tbody tr:not(.grp) > td:nth-child(7)::before { content: "Origem"; }
+  .orc tbody tr:not(.grp) > td:nth-child(8), .orc tbody tr:not(.grp) > td:nth-child(9) { display: block; margin-top: 4px; }
+  .orc tbody tr:not(.grp) > td:nth-child(8)::before { content: "Referência de mercado"; display: block; margin-bottom: 2px; }
+  .orc tbody tr:not(.grp) > td:nth-child(9)::before { content: "Fornecedores · Vitória da Conquista"; display: block; margin-bottom: 2px; }
+  .orc tbody tr:not(.grp) > td:empty { display: none; }
+  .orc td.wb a { white-space: normal; overflow: visible; padding: 3px 0; }
+  .orc td input { width: 9em; }
+  .orc tfoot { margin-top: 8px; border-top: 2px solid var(--fg); }
+  .orc tfoot tr { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .orc tfoot tr > td { display: block; border: 0; padding: 0; }
+  .orc tfoot tr > td:empty { display: none; }
+  .orc tfoot tr.tt td { font-size: 17px; border: 0; }
 }
 @media (max-width: 380px) {
   .hud h1 { font-size: 15px; }
@@ -423,7 +455,7 @@ dialog.orc > .orc-sub { padding: 8px 18px 14px; margin: 0; }
       <p>Afastamento mínimo exigido entre galpões e divisas ainda não foi verificado (normas sanitárias e licenciamento). Itens marcados como estimada não têm medida definida. As alturas de todos os elementos são ilustrativas.</p>
       <p><b>Detalhamento v5:</b> galpões convencionais de pressão positiva (cortinas laterais e ventiladores de circulação pendurados), nebulização, iluminação LED, fornalha a lenha com duto, rosca do silo, sala de comando, calçada, canaleta e rampa. Na área externa: rodolúvio com arco de desinfecção, energia (rede, transformador, medição e gerador), pátio de manobra e cinturão verde. Todos são estimados e estão somados em Quantitativos.</p>
       <p><b>Detalhamento v6:</b> lote completo de 25.000 aves por galpão com mortalidade e pinteiro, cama de maravalha, cabos e guinchos das linhas, reguladores de pressão, motores de fim de linha, sensores, guincho de cortina, extintor e rede de água enterrada. Bebedouros passaram a 1 bico a cada 0,25 m para dar cerca de 10 aves por bico.</p>
-      <p><b>v23:</b> layout responsivo. No celular, a barra de botões vira uma linha que rola para o lado (sem cobrir o 3D), o cabeçalho fica compacto, os botões ficam maiores para o dedo, o cartão do lote vai para baixo e o orçamento abre em tela cheia. Com o celular deitado, o 3D ocupa a tela toda e o painel abre pelo botão Painel. Projeto e orçamento sem mudança.</p>
+      <p><b>v23:</b> layout responsivo. No celular, a barra de botões vira uma linha que rola para o lado (sem cobrir o 3D), o cabeçalho fica compacto, os botões ficam maiores para o dedo, o cartão do lote vai para baixo e o orçamento abre em tela cheia, com cada item num cartão e a janela inteira rolando. Com o celular deitado, o 3D ocupa a tela toda e o painel abre pelo botão Painel. Projeto e orçamento sem mudança.</p>
       <p><b>v22:</b> modo leve para celular, ligado sozinho em tela de toque pequena ou aparelho com pouca memória: imagem de satélite a 2048 px, sombras mais simples, sem antisserrilhado, resolução limitada e 2.500 aves por galpão no desenho (1 para cada 10). Os números da planilha continuam com 25.000. Para forçar, termine o endereço do arquivo com #leve ou #completo. A imagem de satélite embutida passou de 4000 para 3072 px, e o arquivo de 4,5 MB para cerca de 3,6 MB. Orçamento sem mudança.</p>
       <p><b>v21:</b> preços de varejo achados na web em 22/12/2026 aplicados onde havia anúncio comparável. Caixa d’água (E06): R$ 10.500 → R$ 13.200 por unidade (Telhanorte, sem frete nem instalação). Extintor PQS 6 kg (G18): R$ 290 → R$ 210 (Magazine Luiza, R$ 175–245). Na coluna Origem, esses itens aparecem como “mercado web 22/12/2026”. Gerador, transformador e porteira ficaram como estavam: os anúncios achados não eram comparáveis (usado, sem instalação ou sem esteios e montagem).</p>
       <p><b>v20:</b> nova coluna “Fornecedores · Vitória da Conquista” no orçamento e no CSV (pesquisa de 22/12/2026): Brasil Elétrica e Com Tudo Material de Construção (Av. Presidente Vargas, Alto Maron), metalúrgicas locais, diretórios de agropecuárias, extintores e poços, e links de compra (caixa d’água, porteira, gerador). Nenhum fornecedor confirmou preço, estoque ou entrega. Sem fornecedor local: equipamentos de aviário, maravalha, bomba de 4 cv e gerador de 150 kVA. Transformador e rede de média tensão dependem de projeto aprovado pela Neoenergia Coelba. A cotação Avibrasil/Avesui venceu em 08/12/2026: peça revalidação.</p>
